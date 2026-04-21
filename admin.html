@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="style.css">
+    <title>Robot Settings</title>
+</head>
+
+<body>
+    <div class="glass-card">
+        <h2>Secret Controls</h2>
+        <input type="password" id="pass" placeholder="Secret Password">
+        <textarea id="role" placeholder="Who is the robot? (e.g. A grumpy cat)"></textarea>
+        <textarea id="tone" placeholder="How does it talk? (e.g. Meanly)"></textarea>
+        <button onclick="update()">Change Robot Brain</button>
+    </div>
+
+    <script>
+        async function update() {
+            const payload = {
+                role: document.getElementById('role').value,
+                tone: document.getElementById('tone').value,
+                password: document.getElementById('pass').value
+            };
+            const res = await fetch('/api/admin/update', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const result = await res.text();
+            alert(result);
+        }
+    </script>
+</body>
+
+</html>
